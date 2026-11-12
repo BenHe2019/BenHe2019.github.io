@@ -76,6 +76,9 @@
     margin: var(--space-lg) 0 0;
     max-width: 760px;
   }
+  .pe-figure--narrow {
+    max-width: 460px;
+  }
   .pe-figure img {
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border);
@@ -171,6 +174,7 @@
     <div class="pe-meta">
       <span class="exp-date">06/2025 – 12/2025</span>
       <span data-i18n="ba-org">Institut für Regelungs- und Steuerungssysteme (IRS), KIT</span>
+      <span data-i18n="ba-grade">Note 2,3</span>
     </div>
     <div class="exp-tags">
       <span class="tag">Python</span>
@@ -182,23 +186,30 @@
 
   <section class="pe-section">
     <h2 data-i18n="ba-s1-h">Überblick</h2>
-    <p data-i18n="ba-s1">Meine Bachelorarbeit am Institut für Regelungs- und Steuerungssysteme (IRS, Professur für Vernetzte Sichere Automatisierungstechnik, Betreuer M.Sc. Witucki) trägt den Titel „Entwurf und Implementierung eines AAS-Submodells für industrielle Robotersysteme“ (Note 2,3). Im Mittelpunkt steht eine Digital-Twin-Infrastruktur für die industrielle Produktion: Asset Administration Shells (AAS) als standardisierte, semantische Repräsentation von Industrierobotern — automatisch generiert aus bestehenden Robotik-Beschreibungen (URDF/XACRO/YAML) und direkt weiterverwendbar für die ROS-2-Simulation.</p>
+    <p data-i18n="ba-s1">Meine Bachelorarbeit am Institut für Regelungs- und Steuerungssysteme (IRS, Professur für Vernetzte Sichere Automatisierungstechnik, Betreuer M.Sc. Witucki) behandelt eine Hürde, an der digitale Zwillinge in der Produktion bis heute scheitern: Die Beschreibung eines Roboters liegt längst vor, ist für Industrie-4.0-Systeme aber nicht verwertbar. Die Arbeit schließt diese Lücke mit einer Python-Toolchain, die aus vorhandenen URDF/Xacro-Dateien automatisch Asset Administration Shells erzeugt und daraus wieder ROS-2-Simulationen aufbaut.</p>
   </section>
 
   <section class="pe-section">
-    <h2 data-i18n="ba-s2-h">Ziel &amp; Konzept</h2>
-    <p data-i18n="ba-s2">Die Einrichtung eines einzelnen Industrieroboters erfordert umfangreiche Vorbereitungen. Ziel der Arbeit ist es, diese Hürde zu beseitigen: Es entsteht ein Konzept nach Industrie-4.0-Standard, bei dem vorhandene Roboter mithilfe von AAS zerlegt („decomposed“) und ihre Digital Twins in der Cloud gespeichert werden. Über eine Konfigurationsdatei lassen sich so beliebig viele Roboter mit einem Klick in Betrieb nehmen — die Massenbereitstellung (Batch Deployment) mehrerer Roboter wird vollständig automatisiert.</p>
-    <p data-i18n="ba-s2-phase1"><strong>Phase 1 — Type-Aufbau:</strong> Aus der URDF-Beschreibung werden die semantischen AAS-Abschnitte extrahiert; so entsteht der AAS-Type des Roboters.</p>
-    <p data-i18n="ba-s2-phase2"><strong>Phase 2 — Instance-Generierung:</strong> Aus dem in der AAS gespeicherten Type werden die konkreten Instanzen (Instances) erzeugt.</p>
-    <figure class="pe-figure">
-      <img src="bachelorarbeit/multi_robot_digital_twin_pipeline.png" alt="Multi-Robot-Digital-Twin-Pipeline — die zwei Phasen: Type-Aufbau &amp; Instance-Generierung" data-i18n-alt="ba-g1" loading="lazy">
-      <figcaption data-i18n="ba-g1">Multi-Robot-Digital-Twin-Pipeline — die zwei Phasen: Type-Aufbau &amp; Instance-Generierung</figcaption>
+    <h2 data-i18n="ba-p-h">Das Problem</h2>
+    <p data-i18n="ba-p1"><strong>1 · Beschreibungen sind vorhanden, aber nicht interpreterbar.</strong> Ein Roboter ist datentechnisch ein Einzelfall: Seine Geometrie und Kinematik liegen als URDF/Xacro vor — lesbar für ROS, nicht für die Anlage. Ein MES, eine Sicherheitssteuerung oder ein Cloud-Backend kann damit nichts anfangen, und zwar nicht, weil die Datei unlesbar wäre, sondern weil es keine gemeinsame Semantik gibt: Die Datei beschreibt, wie ein Roboter aussieht, nicht, was seine Daten bedeuten. Verschärft wird das dadurch, dass dieselbe Maschine von Herstellern und Anwendern unterschiedlich beschrieben wird — es gibt nicht „die“ URDF.</p>
+    <p data-i18n="ba-p2"><strong>2 · Der Aufbau des Zwillings ist Handarbeit.</strong> Die Asset Administration Shell (AAS) ist die Antwort der Industrie 4.0 auf dieses Problem: ein standardisiertes Modell, in dem jedes Property einen genormten Identifier trägt und damit von jedem System gleich interpretiert wird. Nur entsteht eine solche AAS nicht von selbst. Sie nach IDTA-Template von Hand zu füllen kostet pro Roboter mehrere Stunden Arbeit — und ein falsch gesetzter Wert erzeugt keine Fehlermeldung, sondern ein still falsches Modell.</p>
+    <p data-i18n="ba-p3"><strong>3 · Skalierung erzeugt Kopien.</strong> In einer Anlage stehen oft dutzende Exemplare desselben Typs, jedes an einer anderen Position. Werden sie einzeln modelliert, existiert dieselbe Information n-mal: Eine Änderung muss n-mal nachgezogen werden, und die Kopien laufen früher oder später auseinander.</p>
+  </section>
+
+  <section class="pe-section">
+    <h2 data-i18n="ba-s2-h">Lösung: zwei automatisierte Phasen</h2>
+    <p data-i18n="ba-s2">Die Arbeit beseitigt diese drei Hürden nicht durch ein neues Datenformat, sondern durch die Automatisierung der Übersetzung: Die Information liegt bereits in der URDF — sie muss nur in die Form gebracht werden, in der Industrie 4.0 sie lesen kann.</p>
+    <p data-i18n="ba-s2-phase1"><strong>Phase 1 — Type-Aufbau:</strong> Aus der vorhandenen URDF/Xacro-Beschreibung werden die semantischen AAS-Abschnitte extrahiert; daraus entsteht der AAS-Type des Roboters.</p>
+    <p data-i18n="ba-s2-phase2"><strong>Phase 2 — Instance-Generierung:</strong> Aus dem in der Cloud gespeicherten Type werden über eine Konfigurationsdatei die konkreten Instanzen erzeugt — mit ID, Position und Gelenkgrenzen pro Roboter.</p>
+    <figure class="pe-figure pe-figure--narrow">
+      <img src="bachelorarbeit/aas_type_instance_pipeline.png" alt="Zwölf UR-Modelle ergeben über die Python-Toolchain einen gemeinsamen AAS-Type; eine Konfigurationsdatei erzeugt daraus die Instanzen." data-i18n-alt="ba-g1" loading="lazy">
+      <figcaption data-i18n="ba-g1">Zwölf UR-Modelle ergeben einen gemeinsamen AAS-Type; die Konfigurationsdatei erzeugt daraus die Instanzen.</figcaption>
     </figure>
   </section>
 
   <section class="pe-section">
     <h2 data-i18n="ba-s3-h">Submodel Generator (Phase 1)</h2>
-    <p data-i18n="ba-s3">Dieser Prozess läuft nicht manuell ab: Für die UR-Serie habe ich ein automatisiertes Zerlegungswerkzeug entwickelt — den Submodel Generator (<code>generate_aas_submodels_ur.py</code>). Er extrahiert die AAS-Semantik direkt aus der URDF-Beschreibung und erzeugt daraus die Teilmodelle (Type).</p>
+    <p data-i18n="ba-s3">Genau dieser Schritt war bisher Handarbeit. Für die UR-Serie habe ich ihn automatisiert: Der Submodel Generator (<code>generate_aas_submodels_ur.py</code>) liest die URDF-Beschreibung und leitet daraus die AAS-Semantik ab. Alle zwölf UR-Modelle — von UR3 bis UR30 — laufen ohne manuellen Eingriff durch.</p>
     <figure class="pe-figure">
       <img src="bachelorarbeit/robot_submodel_generation_pipeline.png" alt="Submodel-Generator-Pipeline: URDF-Beschreibung → AAS-Type (automatisiert)" data-i18n-alt="ba-g2" loading="lazy">
       <figcaption data-i18n="ba-g2">Submodel-Generator-Pipeline: URDF-Beschreibung → AAS-Type (automatisiert)</figcaption>
@@ -207,7 +218,7 @@
 
   <section class="pe-section">
     <h2 data-i18n="ba-s4-h">Erweiterung (Phase 1): igus ReBeL</h2>
-    <p data-i18n="ba-s4">In der industriellen Produktion kommen oft spezialisierte Roboter zum Einsatz, bei denen eine manuelle Zerlegung nötig sein kann. Um die Kompatibilität zu zeigen, habe ich am Beispiel des igus ReBeL eine erweiterte Pipeline aufgebaut — im Bild violett hervorgehoben.</p>
+    <p data-i18n="ba-s4">Nicht jede Maschine folgt dem UR-Muster. Produktionsanlagen setzen häufig Spezialroboter ein, deren Beschreibung eine automatische Zerlegung nicht zulässt. Für den igus ReBeL habe ich die Pipeline deshalb manuell erweitert — im Bild violett hervorgehoben. Das belegt, dass der Ansatz nicht an einem Hersteller hängt.</p>
     <figure class="pe-figure">
       <img src="bachelorarbeit/igus_rebel_extended_submodel_pipeline.png" alt="Erweiterte Submodel-Pipeline für den igus ReBeL (violett)" data-i18n-alt="ba-g3" loading="lazy">
       <figcaption data-i18n="ba-g3">Erweiterte Submodel-Pipeline für den igus ReBeL (violett)</figcaption>
@@ -216,7 +227,7 @@
 
   <section class="pe-section">
     <h2 data-i18n="ba-s5-h">Multi-Robot Generator (Phase 2)</h2>
-    <p data-i18n="ba-s5">Auch Phase 2 ist eine vollautomatische Pipeline, zusammengesetzt aus drei automatisierten Programmen: Sie liest eine Konfigurationsdatei mit Informationen zu Typ, Position und Gelenk-Grenzwinkeln der Roboter, baut daraus automatisch das Gerüst auf und importiert die Informationen aus der AAS.</p>
+    <p data-i18n="ba-s5">Phase 2 löst das Skalierungsproblem. Statt jeden Roboter einzeln zu beschreiben, liest eine Kette aus drei automatisierten Programmen eine Konfigurationsdatei (Typ, Position, Gelenkgrenzen), baut daraus das Gerüst auf und bezieht die übrigen Informationen aus der AAS. Eine Beschreibung bleibt eine Beschreibung — nicht n Kopien, die gepflegt werden müssen.</p>
     <figure class="pe-figure">
       <img src="bachelorarbeit/multi_robot_xacro_generation.png" alt="Generierung von XACRO-Beschreibungen für mehrere Roboter" data-i18n-alt="ba-g4" loading="lazy">
       <figcaption data-i18n="ba-g4">Generierung von XACRO-Beschreibungen für mehrere Roboter</figcaption>
@@ -225,7 +236,7 @@
 
   <section class="pe-section">
     <h2 data-i18n="ba-s6-h">Validierung</h2>
-    <p data-i18n="ba-s6">Abschließend wurde die gesamte Kette Ende-zu-Ende auf heterogenen Robotersystemen validiert: Universal Robots (UR3/UR5) und der kollaborative Leichtbauroboter igus ReBeL — URDF → AAS → Simulation.</p>
+    <p data-i18n="ba-s6">Die Kette wurde Ende-zu-Ende auf heterogenen Systemen geprüft: Universal Robots (UR3/UR5) und der kollaborative Leichtbauroboter igus ReBeL — URDF → AAS → Simulation. Entscheidend ist dabei der Rückweg: Die Instanz wird wieder zu Xacro geschrieben, in ROS 2 geladen, und der Roboter verhält sich wie im Original. Damit ist die AAS kein statisches Datenblatt, sondern ein Modell, das zwischen beiden Welten zirkuliert.</p>
     <figure class="pe-figure">
       <img src="bachelorarbeit/digital_twin_multi_robot_visualization.png" alt="Visualisierung des Multi-Robot-Digital-Twins in der Simulation" data-i18n-alt="ba-g5" loading="lazy">
       <figcaption data-i18n="ba-g5">Visualisierung des Multi-Robot-Digital-Twins in der Simulation</figcaption>
@@ -261,21 +272,26 @@
       'ba-back': 'Zurück zur Website',
       'ba-title': 'Bachelorarbeit: Entwurf und Implementierung eines AAS-Submodells für industrielle Robotersysteme',
       'ba-org': 'Institut für Regelungs- und Steuerungssysteme (IRS), KIT',
+      'ba-grade': 'Note 2,3',
       'ba-s1-h': 'Überblick',
-      'ba-s1': 'Meine Bachelorarbeit am Institut für Regelungs- und Steuerungssysteme (IRS, Professur für Vernetzte Sichere Automatisierungstechnik, Betreuer M.Sc. Witucki) trägt den Titel „Entwurf und Implementierung eines AAS-Submodells für industrielle Robotersysteme“ (Note 2,3). Im Mittelpunkt steht eine Digital-Twin-Infrastruktur für die industrielle Produktion: Asset Administration Shells (AAS) als standardisierte, semantische Repräsentation von Industrierobotern — automatisch generiert aus bestehenden Robotik-Beschreibungen (URDF/XACRO/YAML) und direkt weiterverwendbar für die ROS-2-Simulation.',
-      'ba-s2-h': 'Ziel & Konzept',
-      'ba-s2': 'Die Einrichtung eines einzelnen Industrieroboters erfordert umfangreiche Vorbereitungen. Ziel der Arbeit ist es, diese Hürde zu beseitigen: Es entsteht ein Konzept nach Industrie-4.0-Standard, bei dem vorhandene Roboter mithilfe von AAS zerlegt („decomposed“) und ihre Digital Twins in der Cloud gespeichert werden. Über eine Konfigurationsdatei lassen sich so beliebig viele Roboter mit einem Klick in Betrieb nehmen — die Massenbereitstellung (Batch Deployment) mehrerer Roboter wird vollständig automatisiert.',
-      'ba-s2-phase1': '<strong>Phase 1 — Type-Aufbau:</strong> Aus der URDF-Beschreibung werden die semantischen AAS-Abschnitte extrahiert; so entsteht der AAS-Type des Roboters.',
-      'ba-s2-phase2': '<strong>Phase 2 — Instance-Generierung:</strong> Aus dem in der AAS gespeicherten Type werden die konkreten Instanzen (Instances) erzeugt.',
+      'ba-s1': 'Meine Bachelorarbeit am Institut für Regelungs- und Steuerungssysteme (IRS, Professur für Vernetzte Sichere Automatisierungstechnik, Betreuer M.Sc. Witucki) behandelt eine Hürde, an der digitale Zwillinge in der Produktion bis heute scheitern: Die Beschreibung eines Roboters liegt längst vor, ist für Industrie-4.0-Systeme aber nicht verwertbar. Die Arbeit schließt diese Lücke mit einer Python-Toolchain, die aus vorhandenen URDF/Xacro-Dateien automatisch Asset Administration Shells erzeugt und daraus wieder ROS-2-Simulationen aufbaut.',
+      'ba-p-h': 'Das Problem',
+      'ba-p1': '<strong>1 · Beschreibungen sind vorhanden, aber nicht interpreterbar.</strong> Ein Roboter ist datentechnisch ein Einzelfall: Seine Geometrie und Kinematik liegen als URDF/Xacro vor — lesbar für ROS, nicht für die Anlage. Ein MES, eine Sicherheitssteuerung oder ein Cloud-Backend kann damit nichts anfangen, und zwar nicht, weil die Datei unlesbar wäre, sondern weil es keine gemeinsame Semantik gibt: Die Datei beschreibt, wie ein Roboter aussieht, nicht, was seine Daten bedeuten. Verschärft wird das dadurch, dass dieselbe Maschine von Herstellern und Anwendern unterschiedlich beschrieben wird — es gibt nicht „die“ URDF.',
+      'ba-p2': '<strong>2 · Der Aufbau des Zwillings ist Handarbeit.</strong> Die Asset Administration Shell (AAS) ist die Antwort der Industrie 4.0 auf dieses Problem: ein standardisiertes Modell, in dem jedes Property einen genormten Identifier trägt und damit von jedem System gleich interpretiert wird. Nur entsteht eine solche AAS nicht von selbst. Sie nach IDTA-Template von Hand zu füllen kostet pro Roboter mehrere Stunden Arbeit — und ein falsch gesetzter Wert erzeugt keine Fehlermeldung, sondern ein still falsches Modell.',
+      'ba-p3': '<strong>3 · Skalierung erzeugt Kopien.</strong> In einer Anlage stehen oft dutzende Exemplare desselben Typs, jedes an einer anderen Position. Werden sie einzeln modelliert, existiert dieselbe Information n-mal: Eine Änderung muss n-mal nachgezogen werden, und die Kopien laufen früher oder später auseinander.',
+      'ba-s2-h': 'Lösung: zwei automatisierte Phasen',
+      'ba-s2': 'Die Arbeit beseitigt diese drei Hürden nicht durch ein neues Datenformat, sondern durch die Automatisierung der Übersetzung: Die Information liegt bereits in der URDF — sie muss nur in die Form gebracht werden, in der Industrie 4.0 sie lesen kann.',
+      'ba-s2-phase1': '<strong>Phase 1 — Type-Aufbau:</strong> Aus der vorhandenen URDF/Xacro-Beschreibung werden die semantischen AAS-Abschnitte extrahiert; daraus entsteht der AAS-Type des Roboters.',
+      'ba-s2-phase2': '<strong>Phase 2 — Instance-Generierung:</strong> Aus dem in der Cloud gespeicherten Type werden über eine Konfigurationsdatei die konkreten Instanzen erzeugt — mit ID, Position und Gelenkgrenzen pro Roboter.',
       'ba-s3-h': 'Submodel Generator (Phase 1)',
-      'ba-s3': 'Dieser Prozess läuft nicht manuell ab: Für die UR-Serie habe ich ein automatisiertes Zerlegungswerkzeug entwickelt — den Submodel Generator (<code>generate_aas_submodels_ur.py</code>). Er extrahiert die AAS-Semantik direkt aus der URDF-Beschreibung und erzeugt daraus die Teilmodelle (Type).',
+      'ba-s3': 'Genau dieser Schritt war bisher Handarbeit. Für die UR-Serie habe ich ihn automatisiert: Der Submodel Generator (<code>generate_aas_submodels_ur.py</code>) liest die URDF-Beschreibung und leitet daraus die AAS-Semantik ab. Alle zwölf UR-Modelle — von UR3 bis UR30 — laufen ohne manuellen Eingriff durch.',
       'ba-s4-h': 'Erweiterung (Phase 1): igus ReBeL',
-      'ba-s4': 'In der industriellen Produktion kommen oft spezialisierte Roboter zum Einsatz, bei denen eine manuelle Zerlegung nötig sein kann. Um die Kompatibilität zu zeigen, habe ich am Beispiel des igus ReBeL eine erweiterte Pipeline aufgebaut — im Bild violett hervorgehoben.',
+      'ba-s4': 'Nicht jede Maschine folgt dem UR-Muster. Produktionsanlagen setzen häufig Spezialroboter ein, deren Beschreibung eine automatische Zerlegung nicht zulässt. Für den igus ReBeL habe ich die Pipeline deshalb manuell erweitert — im Bild violett hervorgehoben. Das belegt, dass der Ansatz nicht an einem Hersteller hängt.',
       'ba-s5-h': 'Multi-Robot Generator (Phase 2)',
-      'ba-s5': 'Auch Phase 2 ist eine vollautomatische Pipeline, zusammengesetzt aus drei automatisierten Programmen: Sie liest eine Konfigurationsdatei mit Informationen zu Typ, Position und Gelenk-Grenzwinkeln der Roboter, baut daraus automatisch das Gerüst auf und importiert die Informationen aus der AAS.',
+      'ba-s5': 'Phase 2 löst das Skalierungsproblem. Statt jeden Roboter einzeln zu beschreiben, liest eine Kette aus drei automatisierten Programmen eine Konfigurationsdatei (Typ, Position, Gelenkgrenzen), baut daraus das Gerüst auf und bezieht die übrigen Informationen aus der AAS. Eine Beschreibung bleibt eine Beschreibung — nicht n Kopien, die gepflegt werden müssen.',
       'ba-s6-h': 'Validierung',
-      'ba-s6': 'Abschließend wurde die gesamte Kette Ende-zu-Ende auf heterogenen Robotersystemen validiert: Universal Robots (UR3/UR5) und der kollaborative Leichtbauroboter igus ReBeL — URDF → AAS → Simulation.',
-      'ba-g1': 'Multi-Robot-Digital-Twin-Pipeline — die zwei Phasen: Type-Aufbau & Instance-Generierung',
+      'ba-s6': 'Die Kette wurde Ende-zu-Ende auf heterogenen Systemen geprüft: Universal Robots (UR3/UR5) und der kollaborative Leichtbauroboter igus ReBeL — URDF → AAS → Simulation. Entscheidend ist dabei der Rückweg: Die Instanz wird wieder zu Xacro geschrieben, in ROS 2 geladen, und der Roboter verhält sich wie im Original. Damit ist die AAS kein statisches Datenblatt, sondern ein Modell, das zwischen beiden Welten zirkuliert.',
+      'ba-g1': 'Zwölf UR-Modelle ergeben einen gemeinsamen AAS-Type; die Konfigurationsdatei erzeugt daraus die Instanzen.',
       'ba-g2': 'Submodel-Generator-Pipeline: URDF-Beschreibung → AAS-Type (automatisiert)',
       'ba-g3': 'Erweiterte Submodel-Pipeline für den igus ReBeL (violett)',
       'ba-g4': 'Generierung von XACRO-Beschreibungen für mehrere Roboter',
@@ -291,21 +307,26 @@
       'ba-back': 'Back to website',
       'ba-title': 'Bachelor\'s Thesis: Design and Implementation of an AAS Submodel for Industrial Robotic Systems',
       'ba-org': 'Institute of Control Systems (IRS), KIT',
+      'ba-grade': 'Grade 2.3',
       'ba-s1-h': 'Overview',
-      'ba-s1': 'My bachelor’s thesis at the Institute for Control Systems (IRS, Chair of Networked Secure Automation Technology, supervisor M.Sc. Witucki) is titled "Design and Implementation of an AAS Submodel for Industrial Robotic Systems" (grade 2.3). At its core is a digital twin infrastructure for industrial production: Asset Administration Shells (AAS) as a standardized, semantic representation of industrial robots — automatically generated from existing robot descriptions (URDF/XACRO/YAML) and directly reusable for ROS 2 simulation.',
-      'ba-s2-h': 'Goal & Concept',
-      'ba-s2': 'Setting up a single industrial robot requires extensive preparation. The goal of this thesis is to remove that hurdle: a concept aligned with the Industry 4.0 standard in which existing robots are decomposed using AAS and their digital twins are stored in the cloud. Via a configuration file, any number of robots can then be deployed with one click — batch deployment of multiple robots is fully automated.',
-      'ba-s2-phase1': '<strong>Phase 1 — Type creation:</strong> the semantic AAS sections are extracted from the URDF description, building the robot\u2019s AAS type.',
-      'ba-s2-phase2': '<strong>Phase 2 — Instance generation:</strong> the concrete instances are generated from the type stored in the AAS.',
+      'ba-s1': 'My bachelor’s thesis at the Institute for Control Systems (IRS, Chair of Networked Secure Automation Technology, supervisor M.Sc. Witucki) addresses a hurdle that keeps digital twins out of production to this day: the description of a robot already exists, but Industry 4.0 systems cannot use it. The thesis closes that gap with a Python toolchain that generates Asset Administration Shells automatically from existing URDF/Xacro files and rebuilds ROS 2 simulations from them.',
+      'ba-p-h': 'The problem',
+      'ba-p1': '<strong>1 · Descriptions exist, but cannot be interpreted.</strong> A robot is a data silo: its geometry and kinematics live in a URDF/Xacro file — readable by ROS, not by the plant. An MES, a safety controller or a cloud backend can do nothing with it, not because the file is unreadable but because there is no shared semantics: the file states what a robot looks like, not what its data means. It gets worse because the same machine is described differently by different vendors and users — there is no single “the” URDF.',
+      'ba-p2': '<strong>2 · Building the twin is manual work.</strong> The Asset Administration Shell (AAS) is Industry 4.0’s answer to that problem: a standardised model in which every property carries a registered identifier, so that any system interprets it the same way. But such an AAS does not appear by itself. Filling it in by hand according to the IDTA template costs several hours per robot — and a wrong value produces no error message, only a silently incorrect model.',
+      'ba-p3': '<strong>3 · Scaling produces copies.</strong> A plant often runs dozens of units of the same type, each at a different position. Model them one by one and the same information exists n times: a change has to be replicated n times, and sooner or later the copies drift apart.',
+      'ba-s2-h': 'Solution: two automated phases',
+      'ba-s2': 'The thesis removes these three hurdles not by inventing a new data format but by automating the translation: the information is already in the URDF — it only has to reach the form in which Industry 4.0 can read it.',
+      'ba-s2-phase1': '<strong>Phase 1 — Type creation:</strong> the semantic AAS sections are extracted from the existing URDF/Xacro description, yielding the robot’s AAS type.',
+      'ba-s2-phase2': '<strong>Phase 2 — Instance generation:</strong> from the type stored in the cloud, a configuration file produces the concrete instances — with ID, position and joint limits per robot.',
       'ba-s3-h': 'Submodel Generator (Phase 1)',
-      'ba-s3': 'This process is not manual: for the UR series I developed an automated decomposition tool — the Submodel Generator (<code>generate_aas_submodels_ur.py</code>). It extracts the AAS semantics directly from the URDF description and generates the submodels (type) from it.',
+      'ba-s3': 'This step used to be manual. For the UR series I automated it: the Submodel Generator (<code>generate_aas_submodels_ur.py</code>) reads the URDF description and derives the AAS semantics from it. All twelve UR models — from UR3 to UR30 — run through without manual intervention.',
       'ba-s4-h': 'Extension (Phase 1): igus ReBeL',
-      'ba-s4': 'Industrial production often uses specialized robots that may require manual decomposition. To demonstrate compatibility, I built an extended pipeline using the igus ReBeL as an example — highlighted in purple in the figure.',
+      'ba-s4': 'Not every machine follows the UR pattern. Production plants often use specialised robots whose description does not permit automated decomposition. For the igus ReBeL I therefore extended the pipeline by hand — highlighted in purple in the figure. That shows the approach is not tied to a single vendor.',
       'ba-s5-h': 'Multi-Robot Generator (Phase 2)',
-      'ba-s5': 'Phase 2 is likewise a fully automated pipeline composed of three automated programs: it reads a configuration file containing the robots\u2019 type, spatial position and joint limit angles, automatically builds the framework, and imports the information from the AAS.',
+      'ba-s5': 'Phase 2 solves the scaling problem. Instead of describing every robot individually, a chain of three automated programs reads a configuration file (type, position, joint limits), builds the scaffold and pulls the remaining information from the AAS. One description stays one description — not n copies to maintain.',
       'ba-s6-h': 'Validation',
-      'ba-s6': 'Finally, the complete chain was validated end-to-end on heterogeneous robot systems: Universal Robots (UR3/UR5) and the collaborative lightweight robot igus ReBeL — URDF → AAS → simulation.',
-      'ba-g1': 'Multi-robot digital twin pipeline — the two phases: type creation & instance generation',
+      'ba-s6': 'The chain was tested end-to-end on heterogeneous systems: Universal Robots (UR3/UR5) and the collaborative lightweight robot igus ReBeL — URDF → AAS → simulation. What matters is the way back: the instance is written to Xacro again, loaded in ROS 2, and the robot behaves like the original. The AAS is therefore not a static datasheet but a model that circulates between both worlds.',
+      'ba-g1': 'Twelve UR models yield one shared AAS type; the configuration file generates the instances from it.',
       'ba-g2': 'Submodel generator pipeline: URDF description → AAS type (automated)',
       'ba-g3': 'Extended submodel pipeline for the igus ReBeL (purple)',
       'ba-g4': 'XACRO description generation for multiple robots',
@@ -321,21 +342,26 @@
       'ba-back': '返回网站',
       'ba-title': '本科毕业论文：工业机器人系统 AAS 子模型的设计与实现',
       'ba-org': '控制与调节系统研究所（IRS），KIT',
+      'ba-grade': '成绩 2.3',
       'ba-s1-h': '项目概览',
-      'ba-s1': '我的本科毕业论文在卡尔斯鲁厄理工学院控制与调节系统研究所（IRS，网络化安全自动化技术教席，导师 M.Sc. Witucki）完成，题目为《Design and Implementation of an AAS Submodel for Industrial Robotic Systems》（成绩 2.3）。论文核心是一套面向工业生产的数字孪生基础设施：以资产管理壳（AAS）作为工业机器人的标准化、语义化表示——从现有机器人描述（URDF/XACRO/YAML）中自动生成，并可直接复用于 ROS 2 仿真。',
-      'ba-s2-h': '目标与构想',
-      'ba-s2': '单独部署一台工业机器人需要大量准备工作。本论文的目标是消除这一障碍：提出一个符合工业 4.0 标准的构想——利用 AAS 对现有机器人进行拆解，将其数字孪生保存到云端；通过配置文件，即可一键完成批量机器人的部署，实现多机器人批量自动化部署。',
-      'ba-s2-phase1': '<strong>阶段一——建立 Type：</strong>从 URDF 描述中拆解出符合 AAS 标准的语义片段，建立机器人的 AAS Type。',
-      'ba-s2-phase2': '<strong>阶段二——生成 Instance：</strong>通过 AAS 中保存的 Type 生成具体的机器人实例（Instance）。',
+      'ba-s1': '我的本科毕业论文在卡尔斯鲁厄理工学院控制与调节系统研究所（IRS，网络化安全自动化技术教席，导师 M.Sc. Witucki）完成，处理的是一道至今卡住工业数字孪生的关口：机器人的描述文件早已存在，工业 4.0 系统却用不上它。论文用一条 Python 工具链补上这段缺口——从既有 URDF/Xacro 文件中自动生成资产管理壳（AAS），再据此重建 ROS 2 仿真。',
+      'ba-p-h': '问题所在',
+      'ba-p1': '<strong>1 · 描述文件已经有了，但读不懂。</strong> 一台机器人在数据上是一座孤岛：它的几何与运动学写在 URDF/Xacro 里——ROS 能读，产线读不了。MES、安全控制器、云端后台对它无能为力，原因不是文件无法解析，而是缺少共同的语义约定：文件只说明机器人长什么样，没有说明这些数据意味着什么。更麻烦的是，同一台机器由不同厂家、不同人写出来各不相同——并不存在“那个” URDF。',
+      'ba-p2': '<strong>2 · 建孪生靠手工。</strong> 资产管理壳（AAS）是工业 4.0 对上述问题的回答：一个标准化模型，其中每个 Property 都带有注册的标识符，因此任何系统都能以同样的方式解读。但 AAS 不会自己长出来。按 IDTA 模板手工填写，每台机器人要花上数小时——而且填错的值不会报错，只会得到一个静默失真的模型。',
+      'ba-p3': '<strong>3 · 规模一大就变成副本。</strong> 一条产线上同型号常常有几十台，各自位置不同。若逐台建模，同一份信息就存在 n 份：改一处要改 n 处，副本迟早会走样。',
+      'ba-s2-h': '方案：两个自动化阶段',
+      'ba-s2': '论文并没有发明新的数据格式，而是把“翻译”这一步自动化，从而消除这三道障碍：信息本来就在 URDF 里——只需把它变成工业 4.0 读得懂的形式。',
+      'ba-s2-phase1': '<strong>阶段一——建立 Type：</strong>从既有的 URDF/Xacro 描述中抽取符合 AAS 标准的语义片段，建立机器人的 AAS Type。',
+      'ba-s2-phase2': '<strong>阶段二——生成 Instance：</strong>由存于云端的 Type 出发，通过一份配置文件生成具体的机器人实例——每台的 ID、部署位置与关节限位各自不同。',
       'ba-s3-h': '子模型生成器（阶段一）',
-      'ba-s3': '这一过程并非手动：针对 UR 系列机器人，我开发了自动化拆解工具——子模型生成器（<code>generate_aas_submodels_ur.py</code>），直接从 URDF 描述中提取 AAS 语义片段并生成子模型（Type）。',
+      'ba-s3': '这一步过去全靠手工。针对 UR 系列，我把它自动化了：子模型生成器（<code>generate_aas_submodels_ur.py</code>）读取 URDF 描述并从中推导 AAS 语义。十二个 UR 型号——从 UR3 到 UR30——全部无需人工干预即可跑通。',
       'ba-s4-h': '扩展（阶段一）：igus ReBeL',
-      'ba-s4': '工业生产中常使用专用机器人，此时可能需要手动拆解。为体现兼容性，我以 igus ReBeL 为例构建了一套扩展流水线——图中以紫色表示。',
+      'ba-s4': '并非所有机器都遵循 UR 的模式。生产现场常用专用机器人，其描述不支持自动拆解。针对 igus ReBeL，我手工扩展了这条流水线——图中以紫色标出。这证明该方法并不绑定于单一厂家。',
       'ba-s5-h': '多机器人生成器（阶段二）',
-      'ba-s5': '第二阶段同样是一条全自动流水线，由三个自动化程序合并而成：程序读取配置文件（包含机器人的种类、空间位置、限位角度等信息），自动构建框架并从 AAS 中提取信息导入。',
+      'ba-s5': '阶段二解决的是规模化问题。不再逐台描述机器人，而由三个自动化程序串成的链路读取一份配置文件（型号、位置、关节限位），自动搭起骨架，其余信息从 AAS 中取。一份描述始终只是一份描述——而不是 n 份需要维护的副本。',
       'ba-s6-h': '验证',
-      'ba-s6': '最后，整个链路在异构机器人系统上完成端到端验证：Universal Robots（UR3/UR5）与协作式轻型机器人 igus ReBeL——URDF → AAS → 仿真。',
-      'ba-g1': '多机器人数字孪生流水线——两个阶段：Type 建立与 Instance 生成',
+      'ba-s6': '整条链路在异构系统上做了端到端验证：Universal Robots（UR3/UR5）与协作式轻型机器人 igus ReBeL——URDF → AAS → 仿真。关键在于回程：实例被重新写成 Xacro、载入 ROS 2，机器人表现与原型一致。因此 AAS 不是一份静态档案，而是一个能在两个世界之间往返流动的模型。',
+      'ba-g1': '十二个 UR 型号归入同一个 AAS Type，配置文件据此生成各台实例。',
       'ba-g2': '子模型生成器流水线：URDF 描述 → AAS Type（自动化）',
       'ba-g3': 'igus ReBeL 扩展子模型流水线（紫色）',
       'ba-g4': '多机器人 XACRO 描述生成',

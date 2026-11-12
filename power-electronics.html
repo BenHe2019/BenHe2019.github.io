@@ -148,7 +148,8 @@
 
   <section class="pe-section">
     <h2 data-i18n="pe-s1-h">Überblick</h2>
-    <p data-i18n="pe-s1">Im Rahmen des Praktikums „Hard- und Software in leistungselektronischen Systemen“ (HSLS) am Elektrotechnischen Institut wurde ein kompletter DC-DC-Tiefsetzsteller (Buck-Wandler) entwickelt — von der Auslegung und Simulation der Leistungselektronik über Schaltplan, Layout und Aufbau bis zur digitalen Regelung auf einem STM32-Mikrocontroller. Die Platine vereint Leistungsteil, Mess- und Ansteuerschaltungen sowie die Bedienschnittstelle (Taster, Potentiometer, Status-LEDs) in einem mehrlagigen Design.</p>
+    <p data-i18n="pe-s1-lead">Das Projekt entstand im Praktikum „Hard- und Software in leistungselektronischen Systemen“ (HSLS) am Elektrotechnischen Institut (ETI) nach einer detaillierten technischen Spezifikation. Die Aufgabe klingt zunächst einfach: Eine Spannungsquelle wie eine Batterie liefert keine konstante Spannung — sie schwankt mit Last und Ladezustand. Viele Verbraucher brauchen aber genau das: eine stabile Versorgung. Gesucht war deshalb ein Tiefsetzsteller, der 40 V Eingangsspannung aufnimmt und daraus eine geregelte, einstellbare Ausgangsspannung zwischen 1 V und 36 V bereitstellt. Der Weg dorthin führte über vier Stationen: zuerst das Modell in Simulink samt PI-Regler, dann Schaltplan und PCB in Altium Designer, danach die Handbestückung der gefertigten Platine, und schließlich der aus Simulink generierte Regelcode auf einem STM32 — geprüft in einem schrittweisen Inbetriebnahmeprotokoll. Am spannendsten war für mich der Punkt, an dem die Simulation endet: eine Platine in der Hand zu halten, die tatsächlich regelt.</p>
+    <p data-i18n="pe-s1">Die Platine vereint Leistungsteil, Mess- und Ansteuerschaltungen sowie die Bedienschnittstelle (Taster, Potentiometer, Status-LEDs) in einem mehrlagigen Design.</p>
     <figure class="pe-figure">
       <img src="hard_software/Hardware Prototype.jpg" alt="Hardware-Prototyp" data-i18n-alt="pe-g4" loading="lazy">
       <figcaption data-i18n="pe-g4">Hardware-Prototyp</figcaption>
@@ -225,7 +226,8 @@
       'pe-title': 'Hardware-Design & Leistungselektronik',
       'pe-org': 'Elektrotechnisches Institut (ETI), KIT',
       'pe-s1-h': 'Überblick',
-      'pe-s1': 'Im Rahmen des Praktikums „Hard- und Software in leistungselektronischen Systemen“ (HSLS) am Elektrotechnischen Institut wurde ein kompletter DC-DC-Tiefsetzsteller (Buck-Wandler) entwickelt — von der Auslegung und Simulation der Leistungselektronik über Schaltplan, Layout und Aufbau bis zur digitalen Regelung auf einem STM32-Mikrocontroller. Die Platine vereint Leistungsteil, Mess- und Ansteuerschaltungen sowie die Bedienschnittstelle (Taster, Potentiometer, Status-LEDs) in einem mehrlagigen Design.',
+      'pe-s1-lead': 'Das Projekt entstand im Praktikum „Hard- und Software in leistungselektronischen Systemen“ (HSLS) am Elektrotechnischen Institut (ETI) nach einer detaillierten technischen Spezifikation. Die Aufgabe klingt zunächst einfach: Eine Spannungsquelle wie eine Batterie liefert keine konstante Spannung — sie schwankt mit Last und Ladezustand. Viele Verbraucher brauchen aber genau das: eine stabile Versorgung. Gesucht war deshalb ein Tiefsetzsteller, der 40 V Eingangsspannung aufnimmt und daraus eine geregelte, einstellbare Ausgangsspannung zwischen 1 V und 36 V bereitstellt. Der Weg dorthin führte über vier Stationen: zuerst das Modell in Simulink samt PI-Regler, dann Schaltplan und PCB in Altium Designer, danach die Handbestückung der gefertigten Platine, und schließlich der aus Simulink generierte Regelcode auf einem STM32 — geprüft in einem schrittweisen Inbetriebnahmeprotokoll. Am spannendsten war für mich der Punkt, an dem die Simulation endet: eine Platine in der Hand zu halten, die tatsächlich regelt.',
+      'pe-s1': 'Die Platine vereint Leistungsteil, Mess- und Ansteuerschaltungen sowie die Bedienschnittstelle (Taster, Potentiometer, Status-LEDs) in einem mehrlagigen Design.',
       'pe-s2-h': 'Leistungsteil & Spezifikationen',
       'pe-s2': 'Der Leistungsteil ist als Halbbrücke mit zwei IPB107N20NA-MOSFETs aufgebaut und wird über einen isolierten Gatetreiber (SI823H4) mit 200 ns Verriegelungszeit und Bootstrap-Versorgung angesteuert. Die Ausgangsspannung wird über eine Schraubklemme abgegriffen; der Drosselstrom kann über eine Klemme hinter dem Stromsensor gemessen werden.',
       'pe-spec1': '<strong>Eingangsspannung:</strong> 40 V',
@@ -256,7 +258,8 @@
       'pe-title': 'Hardware Design & Power Electronics',
       'pe-org': 'Institute of Electrical Engineering (ETI), KIT',
       'pe-s1-h': 'Overview',
-      'pe-s1': 'As part of the lab course “Hardware and Software in Power Electronic Systems” (HSLS) at the Institute of Electrical Engineering (ETI), a complete DC-DC buck converter was developed — from power electronics design and simulation, through schematic, PCB layout and assembly, to digital control on an STM32 microcontroller. The board combines the power stage, measurement and gate-drive circuits, and the user interface (push button, potentiometer, status LEDs) in a multilayer design.',
+      'pe-s1-lead': 'The project was part of the lab course “Hardware and Software in Power Electronic Systems” (HSLS) at the Institute of Electrical Engineering (ETI), carried out to a detailed technical specification. The task sounds simple: a voltage source such as a battery does not deliver a perfectly constant voltage — it fluctuates with load and state of charge. Many loads, however, need exactly that: a stable supply. The brief was therefore a buck converter that takes 40 V at the input and produces a regulated, adjustable output between 1 V and 36 V. The route there ran through four stages: first the model in Simulink including the PI controller, then schematic and PCB in Altium Designer, then hand assembly of the manufactured board, and finally the control code generated from Simulink running on an STM32 — verified step by step during commissioning. What I found most rewarding was the point where simulation ends: holding a board in my hands that actually regulates.',
+      'pe-s1': 'The board combines the power stage, measurement and gate-drive circuits, and the user interface (push button, potentiometer, status LEDs) in a multilayer design.',
       'pe-s2-h': 'Power Stage & Specifications',
       'pe-s2': 'The power stage is built as a half bridge with two IPB107N20NA MOSFETs, driven by an isolated gate driver (SI823H4) with 200 ns dead time and bootstrap supply. The output voltage is available at a screw terminal; the inductor current can be measured through a terminal behind the current sensor.',
       'pe-spec1': '<strong>Input voltage:</strong> 40 V',
@@ -287,7 +290,8 @@
       'pe-title': '硬件设计与电力电子',
       'pe-org': '电气工程研究所（ETI），KIT',
       'pe-s1-h': '项目概览',
-      'pe-s1': '作为电气工程研究所（ETI）"电力电子系统中的硬件与软件"（HSLS）实验课程的一部分，完整开发了一款 DC-DC Buck 降压变换器——从电力电子设计与仿真，经原理图、PCB 布局与装配，到基于 STM32 的数字控制。电路板将功率级、测量与栅极驱动电路以及人机接口（按键、电位器、状态 LED）集成于多层板设计之中。',
+      'pe-s1-lead': '这个项目是电气工程研究所（ETI）"电力电子系统中的硬件与软件"（HSLS）实验课的一部分，按一份详细的技术规格书完成。题目听起来很简单：电池这类电源并不能给出完全恒定的电压——它会随负载和电量波动；而许多设备恰恰需要稳定的供电。因此任务是设计一款 Buck 降压变换器，输入 40 V，输出在 1–36 V 之间可调并保持稳定。实现路径分为四步：先在 Simulink 中搭出电路与 PI 控制算法并仿真，再用 Altium Designer 设计原理图与 PCB，板子制出后手工焊接元件，最后把 Simulink 生成的代码烧录到 STM32 上，按步骤逐级调试整机。对我而言最有意思的一步，恰恰是仿真结束的地方——手里拿着一块真的能稳压的板子。',
+      'pe-s1': '电路板将功率级、测量与栅极驱动电路以及人机接口（按键、电位器、状态 LED）集成于多层板设计之中。',
       'pe-s2-h': '功率级与规格',
       'pe-s2': '功率级采用半桥结构，由两颗 IPB107N20NA MOSFET 构成，通过隔离式栅极驱动器（SI823H4）驱动，具备 200 ns 死区时间与自举供电。输出电压经螺钉端子引出；电感电流可通过电流传感器后方的端子测量。',
       'pe-spec1': '<strong>输入电压：</strong>40 V',
